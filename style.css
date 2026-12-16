@@ -303,3 +303,25 @@ footer {
     width: 320px;
   }
 }
+
+@media (max-width: 480px) {
+  nav {
+    grid-template-columns: 1fr;
+  }
+  .logo,
+  .search-form {
+    grid-column: 1;
+  }
+  .logo {
+    justify-self: center;
+    margin-bottom: 12px;
+  }
+  .logo__title {
+    font-size: 24px;
+    margin-left: 8px;
+  }
+  .search-form__input {
+    width: 320px;
+  }
+}
+

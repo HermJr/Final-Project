@@ -42,11 +42,11 @@ async function fetchMovies(dogs) {
 
   if (data.Response === "True") {
     currentMovies = data.Search;
-    resultsInfo.textContent = "Showing: ${movies}";
+    resultsInfo.textContent = `Showing: ${dogs}`;
     sortSelect.value = "default";
     displayMovies(currentMovies);
   } else {
-    resultsInfo.textContent = "Showing: ${movies}";
+    resultsInfo.textContent = `Showing: ${dogs}`;
     moviesGrid.innerHTML = "<p> No movies found.</P>";
     currentMovies = [];
   }
@@ -62,7 +62,7 @@ function displayMovies(movies) {
         ${
           poster
             ? `<img class="movie-card__img" src="${poster}" alt="${movie.Title}">`
-            : `<<div class="movie-card__poster-placeholder">
+            : `<div class="movie-card__poster-placeholder">
           Movie Poster<br>Not Available
           </div>`
         }
@@ -91,6 +91,7 @@ sortSelect.addEventListener("change", (event) => {
 });
 
 function sortMovies(sortType) {
+  if (currentMovies.length === 0) return;
   let sortMovies = [...currentMovies];
 
   if (sortType === "a-z") {
