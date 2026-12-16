@@ -40,7 +40,7 @@ async function fetchMovies(dogs) {
   );
   const data = await res.json();
 
-  if (data.Responses === "true") {
+  if (data.Response === "True") {
     currentMovies = data.Search;
     resultsInfo.textContent = "Showing: ${movies}";
     sortSelect.value = "default";
@@ -86,8 +86,8 @@ function displayMovies(movies) {
   });
 }
 
-sortSelect.addEventListener("change", (movies) => {
-  sortMovies(movie, target.value);
+sortSelect.addEventListener("change", (event) => {
+  sortMovies(event.target.value);
 });
 
 function sortMovies(sortType) {
@@ -100,7 +100,7 @@ function sortMovies(sortType) {
   } else if (sortType === "newest") {
     sortMovies.sort((a, b) => Number(b.Year) - Number(a.Year));
   } else if (sortType === "oldest") {
-    sortMovies.sort((a, b) => Numberb(a.Year) - Number(b.Year));
+    sortMovies.sort((a, b) => Number(a.Year) - Number(b.Year));
   }
 
   displayMovies(sortMovies);
